@@ -1,0 +1,147 @@
+{
+  "prediction_cmd": "python run.py --pdb_path {pdb_path} --out_folder {out_folder}",
+  "inputs": [
+    {
+      "name": "pdb_path",
+      "flag": "--pdb_path",
+      "description": "Path to the input PDB structure file",
+      "extension": ".pdb",
+      "required": true,
+      "remote_path": "/root/input.pdb",
+      "input_type": "file"
+    },
+    {
+      "name": "out_folder",
+      "flag": "--out_folder",
+      "description": "Output directory for predictions",
+      "extension": "",
+      "required": true,
+      "remote_path": "/root/outputs",
+      "input_type": "directory",
+      "is_output": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "sequences",
+      "description": "Generated protein sequences in FASTA format",
+      "extension": ".fa",
+      "remote_path": "/root/outputs/seqs/*.fa",
+      "enable_flag": ""
+    },
+    {
+      "name": "backbones",
+      "description": "PDB structures with designed sequences",
+      "extension": ".pdb",
+      "remote_path": "/root/outputs/backbones/*.pdb",
+      "enable_flag": ""
+    },
+    {
+      "name": "packed",
+      "description": "Side-chain packed PDB structures",
+      "extension": ".pdb",
+      "remote_path": "/root/outputs/packed/*.pdb",
+      "enable_flag": "--pack_side_chains 1"
+    },
+    {
+      "name": "stats",
+      "description": "Design statistics (probabilities, log probs, etc.)",
+      "extension": ".pt",
+      "remote_path": "/root/outputs/stats/*.pt",
+      "enable_flag": "--save_stats 1"
+    }
+  ],
+  "checkpoint_url": "https://files.ipd.uw.edu/pub/ligandmpnn/{}.pt",
+  "available_checkpoints": [
+    "proteinmpnn_v_48_002",
+    "proteinmpnn_v_48_010",
+    "proteinmpnn_v_48_020",
+    "proteinmpnn_v_48_030",
+    "ligandmpnn_v_32_005_25",
+    "ligandmpnn_v_32_010_25",
+    "ligandmpnn_v_32_020_25",
+    "ligandmpnn_v_32_030_25",
+    "per_residue_label_membrane_mpnn_v_48_020",
+    "global_label_membrane_mpnn_v_48_020",
+    "solublempnn_v_48_002",
+    "solublempnn_v_48_010",
+    "solublempnn_v_48_020",
+    "solublempnn_v_48_030",
+    "ligandmpnn_sc_v_32_002_16"
+  ],
+  "default_checkpoint": "proteinmpnn_v_48_020",
+  "sync_patterns": [
+    "**/*.py",
+    "*.yaml",
+    "*.toml",
+    "inputs/*.pdb",
+    "inputs/*.json"
+  ],
+  "example_inputs": {
+    "pdb_path": "inputs/1BC8.pdb"
+  },
+  "setup_method": "conda_requirements",
+  "checkpoint_download_cmd": "bash get_model_params.sh ./model_params",
+  "docker_image": null,
+  "docker_working_dir": null,
+  "conda_packages": [
+    "python=3.11",
+    "pytorch==2.2.1",
+    "pytorch-cuda=12.1",
+    "numpy==1.23.5",
+    "scipy==1.12.0",
+    "biopython==1.79"
+  ],
+  "pip_packages": [
+    "ProDy==2.4.1",
+    "filelock==3.13.1",
+    "fsspec==2024.3.1",
+    "Jinja2==3.1.3",
+    "MarkupSafe==2.1.5",
+    "mpmath==1.3.0",
+    "networkx==3.2.1",
+    "pyparsing==3.1.1",
+    "sympy==1.12",
+    "typing_extensions==4.10.0",
+    "ml-collections==0.1.1",
+    "dm-tree==0.1.8"
+  ],
+  "conda_channels": "pytorch nvidia conda-forge",
+  "conda_protected": [
+    "torch",
+    "numpy",
+    "scipy"
+  ],
+  "gpu_required": true,
+  "gpu_type": "T4",
+  "setup_script": null,
+  "environment_file": null,
+  "repo_install_cmd": null,
+  "special_pip_commands": [
+    "pip install triton==2.2.0 --no-build-isolation"
+  ],
+  "redirect_repo": null,
+  "external_docs_url": null,
+  "checkpoint_names": [],
+  "script_path": null,
+  "_fallbacks": {
+    "fallbacks_used": [
+      "build_isolation_fix",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "build_isolation_fix: Moved ['triton==2.2.0'] from pip_packages to special_pip_commands with --no-build-isolation (these packages import torch in setup.py and fail with pip's build isolation)",
+      "fields_defaulted: These fields were not found by analysis and defaulted: checkpoint_names, script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "build_isolation_fix",
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "build_isolation_fix: Moved ['triton==2.2.0'] from pip_packages to special_pip_commands with --no-build-isolation (these packages import torch in setup.py and fail with pip's build isolation)",
+      "fields_defaulted: These fields were not found by analysis and defaulted: checkpoint_names, script_path"
+    ]
+  }
+}
